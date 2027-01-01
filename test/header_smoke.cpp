@@ -4,8 +4,15 @@
 #error "Execution must not define STLab coroutine policy"
 #endif
 
+#include <algorithm>
 #include <memory>
 #include <utility>
+
+#if defined(_WIN32)
+#include <windows.h> // IWYU pragma: keep
+static_assert(std::max(1, 2) == 2);
+#endif
+
 #include <stlab/concurrency/default_executor.hpp>
 #include <stlab/concurrency/executor_base.hpp>
 #include <stlab/concurrency/immediate_executor.hpp>
