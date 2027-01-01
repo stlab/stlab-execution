@@ -68,10 +68,14 @@ target_sources(execution PUBLIC
   BASE_DIRS "${PROJECT_BINARY_DIR}/include"
   FILES "${PROJECT_BINARY_DIR}/include/stlab/execution/config.hpp")
 target_compile_definitions(execution PRIVATE STLAB_CORE_BUILD)
-target_compile_definitions(execution PUBLIC $<$<CXX_COMPILER_ID:MSVC>:NOMINMAX>)
-target_compile_options(execution PUBLIC
-  $<$<CXX_COMPILER_ID:MSVC>:/EHsc>
-  $<$<OR:$<CXX_COMPILER_ID:Clang>,$<CXX_COMPILER_ID:GNU>,$<CXX_COMPILER_ID:AppleClang>>:-fexceptions>)
+target_compile_definitions(execution PUBLIC $<$<PLATFORM_ID:Windows>:NOMINMAX>)
+if(CMAKE_CXX_COMPILER_ID STREQUAL "MSVC"
+   OR CMAKE_CXX_COMPILER_FRONTEND_VARIANT STREQUAL "MSVC")
+  target_compile_options(execution PUBLIC /EHsc)
+else()
+  target_compile_options(execution PUBLIC
+    $<$<OR:$<CXX_COMPILER_ID:Clang>,$<CXX_COMPILER_ID:GNU>,$<CXX_COMPILER_ID:AppleClang>>:-fexceptions>)
+endif()
 if(NOT WIN32)
   set_target_properties(execution PROPERTIES POSITION_INDEPENDENT_CODE ON)
 endif()
